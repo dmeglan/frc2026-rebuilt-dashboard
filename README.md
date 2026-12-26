@@ -7,7 +7,7 @@ the top robots by EPA.
 - `index.html`: the dashboard (desktop table and phone cards, light and dark themes).
 - `deep-dive.html` / `deep-dive.pdf`: the deep dive with subsystem profiles.
 
-| Item (2026-12-24) | Count |
+| Item (2026-12-26) | Count |
 |---|---|
 | Robots | 150 |
 | Downloadable CAD | 130 |
