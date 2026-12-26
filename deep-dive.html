@@ -57,10 +57,10 @@ input[type=search]{min-width:240px;flex:1}
 <p>Sources: Chief Delphi, David&#x27;s Design Server (frcdesign.org), team CAD and code releases, Behind the Bumpers, and Statbotics EPA.</p></header>
 <div class=over id=over></div>
 <div class=controls>
-<input id=q type=search placeholder="Search team, robot, mechanism, lesson, vision&#8230;">
-<select id=arch><option value="">Archetype: all</option><option value=turret>Turret</option><option value=drum>Drum</option><option value=dumper>Dumper</option><option value=spindexer>Spindexer</option><option value=flywheel>Flywheel/hooded</option></select>
-<select id=cad><option value="">CAD: all</option><option value=cad>Onshape/GrabCAD</option><option value=binder>Tech binder</option><option value=code>Code only</option><option value=none>None public</option></select>
-<div class=chip id=pick>&#9733; Study picks</div>
+<input id=q type=search placeholder="Search team, robot, mechanism, lesson, vision" aria-label="Search">
+<select id=arch aria-label="Archetype filter"><option value="">Archetype: all</option><option value=turret>Turret</option><option value=drum>Drum</option><option value=dumper>Dumper</option><option value=spindexer>Spindexer</option><option value=flywheel>Flywheel/hooded</option></select>
+<select id=cad aria-label="CAD filter"><option value="">CAD: all</option><option value=cad>Onshape/GrabCAD</option><option value=binder>Tech binder</option><option value=code>Code only</option><option value=none>None public</option></select>
+<div class=chip id=pick role=button tabindex=0>&#9733; Study picks</div>
 <div class=count id=count></div></div>
 <div class=legend>Link types:
 <span class="lk t-cad">CAD</span><span class="lk t-binder">Tech binder</span><span class="lk t-code">Code</span><span class="lk t-thread">CD thread</span><span class="lk t-dds">DDS</span><span class="lk t-video">Video</span><span class="lk t-stats">Stats</span></div>
@@ -101,7 +101,7 @@ document.getElementById('bonuslist').innerHTML=BONUS.map(card).join('');
 function render(){
   const q=document.getElementById('q').value.toLowerCase(), af=document.getElementById('arch').value, cf=document.getElementById('cad').value, po=document.getElementById('pick').classList.contains('on');
   let n=0;
-  document.querySelectorAll('#list .card').forEach(c=>{
+  document.querySelectorAll('.card').forEach(c=>{
     let ok=true;
     if(q&&!c.dataset.blob.includes(q))ok=false;
     if(af&&!archMatch(c.dataset.arch,af))ok=false;
@@ -109,12 +109,15 @@ function render(){
     if(po&&c.dataset.pick!='1')ok=false;
     c.style.display=ok?'':'none'; if(ok)n++;
   });
-  document.getElementById('count').textContent=n+' teams';
+  document.getElementById('count').textContent='Showing '+n+' of '+document.querySelectorAll('.card').length+' robots';
 }
 document.getElementById('list').innerHTML=DATA.map(card).join('');
 ['q','arch','cad'].forEach(id=>document.getElementById(id).addEventListener('input',render));
-document.getElementById('pick').onclick=function(){this.classList.toggle('on');render();};
+const pk=document.getElementById('pick');
+pk.onclick=function(){this.classList.toggle('on');render();};
+pk.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();pk.onclick.call(pk);}};
 // open the study picks by default
 document.querySelectorAll('#list .card.pick, #bonuslist .card.pick').forEach(c=>c.classList.add('open'));
+document.getElementById('pick').textContent='\u2605 Study picks ('+document.querySelectorAll('.card.pick').length+')';
 render();
 </script></body></html>
